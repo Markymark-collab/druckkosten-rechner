@@ -7,6 +7,7 @@ const NAMEN = {
   euroProKg: "Filamentpreis",
   euroProKwh: "Strompreis",
   watt: "Leistung",
+  aufschlagProzent: "Fehldruck-Aufschlag",
 };
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 const element = (id) => document.getElementById(id);
@@ -27,7 +28,7 @@ function aktualisieren() {
 
   element("hinweis").textContent = fehler.join(" ");
   const kosten = fehler.length ? null : kostenBerechnen(werte);
-  for (const id of ["material", "strom", "gesamt"]) {
+  for (const id of ["material", "strom", "aufschlag", "gesamt"]) {
     element(id).textContent = kosten ? euro.format(kosten[id]) : "–";
   }
 }

@@ -11,7 +11,7 @@ function testSpeicher() {
   };
 }
 
-const preise = { euroProKg: "24,90", euroProKwh: "0,31", watt: "95" };
+const preise = { euroProKg: "24,90", euroProKwh: "0,31", watt: "95", aufschlagProzent: "7,5" };
 
 test("lädt gespeicherte Preise unverändert wieder", () => {
   const s = testSpeicher();
@@ -34,6 +34,11 @@ test("speichert Gewicht und Druckzeit nicht", () => {
   const s = testSpeicher();
   preiseSpeichern(s, { ...preise, gramm: "45", stunden: "3" });
   assert.deepEqual(preiseLaden(s), preise);
+});
+
+test("lädt ältere Daten ohne Aufschlag", () => {
+  const s = { ...testSpeicher(), getItem: () => '{"watt":"95"}' };
+  assert.deepEqual(preiseLaden(s), { watt: "95" });
 });
 
 test("ignoriert beschädigte Daten", () => {
