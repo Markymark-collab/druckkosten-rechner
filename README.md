@@ -6,16 +6,19 @@ Kleine Webseite, die zeigt, was ein 3D-Druckteil an Material und Strom kostet.
 
 `index.html` doppelklicken. Es muss nichts installiert werden.
 
-Filamentpreis, Strompreis und Leistung merkt sich nur der eigene Browser, übertragen wird nichts. Der Knopf „Beispielwerte wiederherstellen“ löscht die gemerkten Werte.
+Filamentpreis, Strompreis, Leistung und Aufschlag merkt sich nur der eigene Browser, übertragen wird nichts. Der Knopf „Beispielwerte wiederherstellen“ löscht die gemerkten Werte.
 
 Gewicht und Druckzeit zeigt der Slicer an. Die vorgegebenen 120 W sind nur ein Platzhalter, genauer wird es mit einem Strommessgerät am Drucker.
+
+Der Fehldruck-Aufschlag rechnet misslungene Drucke ein. Bei 10 % wird jedes Teil um ein Zehntel teurer, bei 0 % ändert sich nichts.
 
 ## So wird gerechnet
 
 - Material = Gewicht in kg × Filamentpreis
 - Strom = Leistung in kW × Druckzeit in Stunden × Strompreis
+- Fehldruck-Aufschlag = (Material + Strom) × Prozentsatz
 
-Beide Beträge werden auf Cent gerundet und dann addiert.
+Alle Beträge werden einzeln auf Cent gerundet und dann addiert.
 
 ## Tests
 

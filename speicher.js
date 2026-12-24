@@ -1,8 +1,8 @@
-// Merkt sich Preise und Leistung. "speicher" ist im Browser localStorage, in den Tests ein Ersatz.
+// Merkt sich Preise, Leistung und Aufschlag. "speicher" ist im Browser localStorage, in den Tests ein Ersatz.
 
 // Eigener Name, weil sich alle Seiten unter derselben github.io-Adresse einen Speicher teilen.
 const SCHLUESSEL = "druckkosten-rechner.preise";
-const PREISFELDER = ["euroProKg", "euroProKwh", "watt"];
+const PREISFELDER = ["euroProKg", "euroProKwh", "watt", "aufschlagProzent"];
 const lesen = typeof module !== "undefined" ? require("./rechnung.js").zahlLesen : zahlLesen;
 
 // Behält nur bekannte Felder mit gültigem Text, z. B. { watt: "120" }.

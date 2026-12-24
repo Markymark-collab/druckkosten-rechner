@@ -14,21 +14,30 @@ test("lehnt ungültige Eingaben ab", () => {
   }
 });
 
-const beispiel = { gramm: 45, stunden: 3, minuten: 30, euroProKg: 20, euroProKwh: 0.35, watt: 120 };
+const beispiel = { gramm: 45, stunden: 3, minuten: 30, euroProKg: 20, euroProKwh: 0.35, watt: 120, aufschlagProzent: 0 };
 
 test("rechnet das Beispiel aus dem Entwurf", () => {
-  assert.deepEqual(kostenBerechnen(beispiel), { material: 0.9, strom: 0.15, gesamt: 1.05 });
+  assert.deepEqual(kostenBerechnen(beispiel), { material: 0.9, strom: 0.15, aufschlag: 0, gesamt: 1.05 });
 });
 
 test("ergibt null Euro ohne Material und Zeit", () => {
   assert.deepEqual(
-    kostenBerechnen({ ...beispiel, gramm: 0, stunden: 0, minuten: 0 }),
-    { material: 0, strom: 0, gesamt: 0 }
+    kostenBerechnen({ ...beispiel, gramm: 0, stunden: 0, minuten: 0, aufschlagProzent: 10 }),
+    { material: 0, strom: 0, aufschlag: 0, gesamt: 0 }
   );
 });
 
 test("rundet halbe Cent auf und addiert die gerundeten Beträge", () => {
   // 1,005 EUR Material und 0,005 EUR Strom
-  const k = kostenBerechnen({ gramm: 50.25, stunden: 1, minuten: 0, euroProKg: 20, euroProKwh: 0.05, watt: 100 });
-  assert.deepEqual(k, { material: 1.01, strom: 0.01, gesamt: 1.02 });
+  const k = kostenBerechnen({ gramm: 50.25, stunden: 1, minuten: 0, euroProKg: 20, euroProKwh: 0.05, watt: 100, aufschlagProzent: 0 });
+  assert.deepEqual(k, { material: 1.01, strom: 0.01, aufschlag: 0, gesamt: 1.02 });
+});
+
+test("rechnet den Fehldruck-Aufschlag auf Material und Strom", () => {
+  // 10 % von 1,05 EUR sind 0,105 EUR, gerundet 0,11 EUR
+  assert.deepEqual(
+    kostenBerechnen({ ...beispiel, aufschlagProzent: 10 }),
+    { material: 0.9, strom: 0.15, aufschlag: 0.11, gesamt: 1.16 }
+  );
+  assert.equal(kostenBerechnen({ ...beispiel, aufschlagProzent: 100 }).gesamt, 2.1);
 });
