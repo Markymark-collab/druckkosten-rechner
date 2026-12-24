@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Druckkosten-Rechner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Druckkosten-Rechner</h1>
+    <p>Was kostet ein 3D-Druckteil an Material und Strom?</p>
+
+    <form id="eingaben" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Druckteil</legend>
+        <div class="zeile">
+          <label for="gramm">Gewicht</label>
+          <span class="feld"><input id="gramm" inputmode="decimal" value="45" aria-describedby="hinweis"> g</span>
+        </div>
+        <div class="zeile" role="group" aria-label="Druckzeit">
+          <label for="stunden">Druckzeit</label>
+          <span class="feld">
+            <input id="stunden" class="kurz" inputmode="decimal" value="3" aria-label="Druckzeit Stunden" aria-describedby="hinweis"> h
+            <input id="minuten" class="kurz" inputmode="decimal" value="30" aria-label="Druckzeit Minuten" aria-describedby="hinweis"> min
+          </span>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Preise und Drucker</legend>
+        <div class="zeile">
+          <label for="euroProKg">Filamentpreis</label>
+          <span class="feld"><input id="euroProKg" inputmode="decimal" value="20,00" aria-describedby="hinweis"> €/kg</span>
+        </div>
+        <div class="zeile">
+          <label for="euroProKwh">Strompreis</label>
+          <span class="feld"><input id="euroProKwh" inputmode="decimal" value="0,35" aria-describedby="hinweis"> €/kWh</span>
+        </div>
+        <div class="zeile">
+          <label for="watt">Leistung im Schnitt</label>
+          <span class="feld"><input id="watt" inputmode="decimal" value="120" aria-describedby="hinweis"> W</span>
+        </div>
+      </fieldset>
+    </form>
+
+    <p id="hinweis" role="status"></p>
+
+    <dl aria-live="polite">
+      <div><dt>Material</dt><dd id="material">–</dd></div>
+      <div><dt>Strom</dt><dd id="strom">–</dd></div>
+      <div class="gesamt"><dt>Gesamt</dt><dd id="gesamt">–</dd></div>
+    </dl>
+
+    <p class="klein">Alle Werte sind Beispiele. Gewicht und Druckzeit zeigt dein Slicer an, die Leistung misst du am besten mit einem Strommessgerät. Die Seite speichert und überträgt nichts.</p>
+  </main>
+  <script src="rechnung.js"></script>
+  <script src="seite.js"></script>
+</body>
+</html>
