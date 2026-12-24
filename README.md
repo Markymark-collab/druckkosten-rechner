@@ -4,7 +4,9 @@ Kleine Webseite, die zeigt, was ein 3D-Druckteil an Material und Strom kostet.
 
 ## Benutzen
 
-`index.html` doppelklicken. Es muss nichts installiert werden, und die Seite speichert und überträgt keine Daten.
+`index.html` doppelklicken. Es muss nichts installiert werden.
+
+Filamentpreis, Strompreis und Leistung merkt sich nur der eigene Browser, übertragen wird nichts. Der Knopf „Beispielwerte wiederherstellen“ löscht die gemerkten Werte.
 
 Gewicht und Druckzeit zeigt der Slicer an. Die vorgegebenen 120 W sind nur ein Platzhalter, genauer wird es mit einem Strommessgerät am Drucker.
 
