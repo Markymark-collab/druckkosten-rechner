@@ -6,7 +6,9 @@ Kleine Webseite, die zeigt, was ein 3D-Druckteil an Material und Strom kostet.
 
 `index.html` doppelklicken. Es muss nichts installiert werden.
 
-Filamentpreis, Strompreis, Leistung und Aufschlag merkt sich nur der eigene Browser, übertragen wird nichts. Der Knopf „Beispielwerte wiederherstellen“ löscht die gemerkten Werte.
+Unter „Filamente verwalten“ lassen sich Filamente mit Name und Preis anlegen, ändern und löschen. Die Auswahl übernimmt den Preis, ein selbst eingetippter Preis geht weiterhin.
+
+Filamentpreis, Strompreis, Leistung, Aufschlag und Filamentliste merkt sich nur der eigene Browser, übertragen wird nichts. Der Knopf „Beispielwerte wiederherstellen“ löscht die gemerkten Werte, die Filamentliste bleibt erhalten.
 
 Gewicht und Druckzeit zeigt der Slicer an. Die vorgegebenen 120 W sind nur ein Platzhalter, genauer wird es mit einem Strommessgerät am Drucker.
 

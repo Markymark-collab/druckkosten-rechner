@@ -54,7 +54,9 @@ legend { float: left; width: 100%; padding: 0.25rem 0; font-weight: 700; color: 
 .feld { margin-left: auto; display: grid; grid-template-columns: 6rem 3.75rem; align-items: center; gap: 0.5rem; }
 .feld:has(.kurz) { grid-template-columns: 3.5rem auto 3.5rem 3.75rem; }
 
-input {
+.feld.breit { grid-template-columns: 10.25rem; }
+
+input, select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.25rem 0.75rem;
@@ -66,8 +68,8 @@ input {
   font: inherit;
   text-align: right;
 }
-input:focus-visible { outline: 3px solid var(--cerulean); outline-offset: 2px; }
-input[aria-invalid="true"] { border: 2px solid var(--fehler); }
+input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--cerulean); outline-offset: 2px; }
+input[aria-invalid="true"], .fehlerhaft input { border: 2px solid var(--fehler); }
 
 button {
   display: block;
@@ -86,6 +88,17 @@ button {
 button:hover { filter: brightness(1.1); }
 button:active { filter: brightness(0.9); }
 button:focus-visible { outline: 3px solid var(--nacht); outline-offset: 2px; }
+
+select { text-align: left; text-overflow: ellipsis; }
+
+details { margin-top: 0.5rem; }
+summary { padding: 0.625rem 0; border-radius: 0.5rem; color: var(--cerulean-tief); cursor: pointer; }
+#filamentListe { margin: 0; padding: 0; list-style: none; }
+.filament { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0; }
+.filament .name { flex: 1 1 100%; text-align: left; }
+.filament .preis { width: 6rem; }
+.filament button { margin: 0 0 0 auto; }
+#filamentHinweis { min-height: 1.5rem; margin: 0; font-size: 0.875rem; }
 
 #hinweis { min-height: 2.5rem; margin: 0 0 1rem; }
 #hinweis:not(:empty) {
