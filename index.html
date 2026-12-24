@@ -40,6 +40,7 @@
           <label for="watt">Leistung im Schnitt</label>
           <span class="feld"><input id="watt" inputmode="decimal" value="120" aria-describedby="hinweis"> W</span>
         </div>
+        <button type="button" id="zuruecksetzen">Beispielwerte wiederherstellen</button>
       </fieldset>
     </form>
 
@@ -51,9 +52,10 @@
       <div class="gesamt"><dt>Gesamt</dt><dd id="gesamt">–</dd></div>
     </dl>
 
-    <p class="klein">Alle Werte sind Beispiele. Gewicht und Druckzeit zeigt dein Slicer an, die Leistung misst du am besten mit einem Strommessgerät. Die Seite speichert und überträgt nichts.</p>
+    <p class="klein">Die vorgegebenen Werte sind Beispiele. Gewicht und Druckzeit zeigt dein Slicer an, die Leistung misst du am besten mit einem Strommessgerät. Preise und Leistung merkt sich nur dein Browser, übertragen wird nichts.</p>
   </main>
   <script src="rechnung.js"></script>
+  <script src="speicher.js"></script>
   <script src="seite.js"></script>
 </body>
 </html>

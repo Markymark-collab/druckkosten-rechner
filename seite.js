@@ -1,4 +1,4 @@
-// Verbindet die Eingabefelder mit der Rechnung.
+// Verbindet die Eingabefelder mit Rechnung und Speicher.
 
 const NAMEN = {
   gramm: "Gewicht",
@@ -32,6 +32,32 @@ function aktualisieren() {
   }
 }
 
-element("eingaben").addEventListener("input", aktualisieren);
+// Ist der Speicher im Browser gesperrt, rechnet die Seite trotzdem weiter.
+function mitSpeicher(aktion) {
+  try {
+    return aktion(window.localStorage);
+  } catch {
+    return undefined;
+  }
+}
+
+function preiseMerken() {
+  const texte = Object.fromEntries(PREISFELDER.map((id) => [id, element(id).value]));
+  mitSpeicher((speicher) => preiseSpeichern(speicher, texte));
+}
+
+function zuruecksetzen() {
+  for (const id of PREISFELDER) element(id).value = element(id).defaultValue;
+  mitSpeicher(preiseLoeschen);
+  aktualisieren();
+}
+
+element("eingaben").addEventListener("input", (ereignis) => {
+  aktualisieren();
+  if (PREISFELDER.includes(ereignis.target.id)) preiseMerken();
+});
+element("zuruecksetzen").addEventListener("click", zuruecksetzen);
 element("eingaben").addEventListener("submit", (ereignis) => ereignis.preventDefault());
+
+for (const [id, text] of Object.entries(mitSpeicher(preiseLaden) ?? {})) element(id).value = text;
 aktualisieren();
